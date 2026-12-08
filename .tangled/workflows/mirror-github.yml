@@ -1,0 +1,45 @@
+when:
+  - event: push
+    branch: ["**"]
+    tag: ["**"]
+  - event: manual
+
+engine: nixery
+dependencies:
+  nixpkgs: [git]
+
+clone:
+  skip: true
+
+environment:
+  MIRROR_URL: "https://github.com/UndefProphet/palette.nix"
+
+steps:
+  - name: Mirror to GitHub
+    command: |
+      set -euo pipefail
+
+      : "${GITHUB_TOKEN:?GITHUB_TOKEN is not set: add it under Settings -> Pipelines -> Secrets}"
+      : "${TANGLED_REF_NAME:?start this workflow from a branch or tag}"
+
+      export GIT_TERMINAL_PROMPT=0
+      url="https://x-access-token:${GITHUB_TOKEN}@${MIRROR_URL#https://}"
+
+      git clone "$TANGLED_REPO_URL" repo
+      cd repo
+
+      #TODO: fix this
+      if [ "${TANGLED_REF_TYPE:-}" = branch ]; then
+        git checkout --force "origin/${TANGLED_REF_NAME}"
+
+        awk '{print}' .tangled/mirror-header.md README.md > README.new
+        mv README.new README.md
+
+        git config user.name "spindle"
+        git config user.email "spindle@uprph.dev"
+        git commit -qam "Repo notice!"
+
+        git push --force "$url" "HEAD:refs/heads/${TANGLED_REF_NAME}"
+      fi
+
+      git push --force "$url" --tags
