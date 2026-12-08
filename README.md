@@ -141,4 +141,4 @@ See the repository for license information.
 
 ## Disclaimer!
 
-The readme files were largely written using large language models.
+The readme files were largely written using large language models, I am currently rewriting them for hand.
