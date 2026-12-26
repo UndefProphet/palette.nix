@@ -19,6 +19,5 @@ Use it from a flake by handing the flake input to the module as an argument:
 }
 ```
 
-The scheme files next to it show the supported formats: `exampleScheme.yaml`,
-`exampleScheme.json`, `exampleScheme.toml` (colors under a `palette` key) and
-`exampleFlatScheme.yml` (colors at the top level).
+The scheme files next to it show the supported formats: `exampleScheme.json`
+and `exampleScheme.toml`, with colors under a `palette` key.

@@ -19,22 +19,23 @@ file.
 
 ```nix
 {
-  palette.colorscheme = ./catppuccin.yaml;
+  palette.colorscheme = ./catppuccin.json;
 }
 ```
 
-Supported extensions: `.yaml`, `.yml`, `.json`, `.toml`. Colors may sit at the
-top level or under a `palette` key; metadata is always read from the top
-level.
+Supported extensions: `.json`, `.toml`. Colors may sit at the top level or
+under a `palette` key; metadata is always read from the top level.
 
-```yaml
-name: Catppuccin Mocha
-author: catppuccin
-variant: dark
-
-palette:
-  base00: "#1e1e2e"
-  base0D: "#89b4fa"
+```json
+{
+  "name": "Catppuccin Mocha",
+  "author": "catppuccin",
+  "variant": "dark",
+  "palette": {
+    "base00": "#1e1e2e",
+    "base0D": "#89b4fa"
+  }
+}
 ```
 
 See the [example schemes](../example).
@@ -51,5 +52,4 @@ anything else falls back to the default (`light`).
 - Names are lowercased, so a scheme's `base0D` is read as `base0d`.
 - Values may be `#RRGGBB`, `RRGGBB`, `#RRGGBBAA` or `RRGGBBAA` (with or
   without the leading `#`). When alpha is omitted it falls back to
-  `palette.opacity`. Longer values are truncated to 8 hex digits with a
-  warning, shorter ones are rejected.
+  `palette.opacity`. Values of any other length are rejected.

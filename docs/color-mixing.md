@@ -6,8 +6,7 @@ optional), a hex attrset (`_type = "hex"`) or a rgb attrset
 (`_type = "rgb"`). They return a new color value: a rgb attrset
 (`_type = "rgb"`, with 0-255 integer channels and `a` taken from `colorB`);
 channels are
-combined as floats and truncated to integers, so a result is never rounded
-up. Because the result is a color value, it can be passed straight back
+combined and truncated to integers, so a result is never rounded up. Because the result is a color value, it can be passed straight back
 into any other mixing function.
 
 ```nix

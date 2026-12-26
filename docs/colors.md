@@ -42,15 +42,15 @@ programming.editor.background.normal
 
 ## Helper
 
-`config.lib.palette.getBase` returns the plain hex of a scheme color, by string
+`config.lib.palette.getBase` returns the bare hex of a scheme color, by string
 or integer index:
 
 ```nix
 { config, ... }:
 with config.lib.palette;
 {
-  byString = getBase "0D";  # "#89b4fa"
-  byInt = getBase 13;       # "#89b4fa"
+  byString = getBase "0D";  # "89b4fa"
+  byInt = getBase 13;       # "89b4fa"
 }
 ```
 

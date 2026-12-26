@@ -11,7 +11,7 @@
 
   palette = with config.lib.palette; {
     enable = true;
-    colorscheme = ./exampleScheme.yaml;
+    colorscheme = ./exampleScheme.json;
     opacity = 0.75;
 
     icons = {

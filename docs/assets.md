@@ -1,8 +1,7 @@
 # Assets
 
-`palette.fonts`, `palette.cursors` and `palette.icons` only store what you
-declare. Nothing is installed or enabled for you. Use them to keep a theme's
-assets in one place and read them back from `config.palette`.
+`palette.fonts`, `palette.cursors` and `palette.icons` store packages and names for resources.
+Declaring icons, cursors or fonts here means you can reuse them somewhere else using the nixos level access of `config.palette`.
 
 ```nix
 {
@@ -54,7 +53,7 @@ assets in one place and read them back from `config.palette`.
 }
 ```
 
-Read them back with e.g.
+Once declared the values can be retrieved and used like this:
 
 ```nix
 { config, ... }:
@@ -66,6 +65,3 @@ with config.palette;
   icon = icons.main.dark;
 }
 ```
-
-`fonts` takes any number of named fonts plus a set of named `sizes`;
-`cursors` and `icons` take any number of named entries.

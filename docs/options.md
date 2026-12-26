@@ -1,11 +1,11 @@
 # Options
 
-All options live under `palette`.
+All options live under `palette` for the NixOS module.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `palette.enable` | `bool` | `false` | Load the colorscheme. |
-| `palette.colorscheme` | `attrsOf str` or `path` | `{}` | Scheme as an attribute set, or a path to a `.yaml`, `.yml`, `.json` or `.toml` file. See [Colorschemes](./colorscheme.md). |
+| `palette.colorscheme` | `attrsOf str` or `path` | `{}` | Scheme as an attribute set, or a path to a `.json` or `.toml` file. See [Colorschemes](./colorscheme.md). |
 | `palette.colors` | `attrs` | `{}` | Named colors, optionally nested into groups. See [Named colors](./colors.md). |
 | `palette.author` | `nullOr str` | `null` | Scheme author. Taken from the scheme metadata, overridable. |
 | `palette.variant` | `"light"`, `"dark"` or `"other"` | `"light"` | Scheme variant. Taken from the scheme metadata, overridable. |
@@ -22,20 +22,20 @@ All options live under `palette`.
 Every color, from the scheme or from `palette.colors`, exists in both
 formats and carries the same attributes:
 
-| Attribute | `hex` | `rgb` |
-| --- | --- | --- |
-| `normal` | `"#1e1e2e"` | `"rgb(30, 30, 46)"` |
-| `withoutHash` | `"1e1e2e"` | - |
-| `withOpacity` | `"#1e1e2ed9"` | `"rgba(30, 30, 46, 0.850000)"` |
-| `opacity` | `"d9"` | `"0.850000"` |
-| `r`, `g`, `b` | `"1e"`, `"1e"`, `"2e"` | `30`, `30`, `46` |
+| Attribute     | `hex`                     | `rgb`                             |
+| ---           | ---                       | ---                               |
+| `normal`      | `"1e1e2e"`                | `"rgb(30, 30, 46)"`               |
+| `withOpacity` | `"1e1e2ed9"`              | `"rgba(30, 30, 46, 0.850000)"`    |
+| `opacity`     | `"d9"`                    | `0.85`                            |
+| `r`, `g`, `b` | `"1e"`, `"1e"`, `"2e"`    | `30`, `30`, `46`                  |
 
-The values above assume `palette.opacity = 0.85`. The alpha channel is the
-opacity rounded to a byte, so it is `"ff"` at the default opacity of `1.0`.
+Hex values have no leading `#`; add it where the target format needs one.
+The value examples above assume `palette.opacity = 0.85`. In hex, the alpha
+channel is the opacity rounded to a byte, so it is `"ff"` at the default opacity of `1.0`.
 A color may carry its own alpha by writing it in `RRGGBBAA` form (with or
 without the leading `#`), which overrides `palette.opacity` for that color.
 
-Paths:
+Example retrival and usage:
 
 ```nix
 { config, ... }:
