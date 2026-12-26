@@ -1,6 +1,10 @@
-{ lib, config }:
+{
+  lib,
+  config,
+}:
 let
-  conversion = import ./color-conversion.nix { inherit lib; };
+  formatConversion = import ./lib/color-conversion.nix { inherit lib; };
+  inherit (formatConversion) intToHexByte;
 in
 lib.makeExtensible (self: {
 
@@ -17,7 +21,7 @@ lib.makeExtensible (self: {
         else if builtins.typeOf hexIndex == "int" then
           let
             # Handle change of start position of index if set by user
-            hexByteIndex = conversion.intToHexByte (if incrementFromOne then (hexIndex - 1) else hexIndex);
+            hexByteIndex = intToHexByte (if incrementFromOne then (hexIndex - 1) else hexIndex);
           in
           config.palette.baseColors.hex."base${hexByteIndex}".normal
         else

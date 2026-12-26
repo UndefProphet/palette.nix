@@ -1,14 +1,12 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
-  palette-lib = import ./lib.nix { inherit lib pkgs; };
-  color-formats = import ./color-formats.nix { inherit lib; };
-  color-mixing = import ./color-mixing.nix { inherit lib; };
-  user-lib = import ./user-lib.nix { inherit lib config; };
+  common-lib = import ./lib.nix { inherit lib; };
+  palette-lib = import ./lib { inherit lib; };
+  nixos-lib = import ./lib-nixos.nix { inherit lib config; };
   cfg = config.palette;
 in
 {
@@ -25,7 +23,7 @@ in
         description = ''
           The colorscheme to load: either an attribute set of base00-baseFF
           hex colors (Base16 or any other base up to 255), or a path to a
-          .yaml, .yml, .json or .toml colorscheme file.
+          .json or .toml colorscheme file.
 
           Example attribute set:
 
@@ -39,7 +37,7 @@ in
 
           Example file:
 
-            colorscheme = ./colorscheme.yaml;
+            colorscheme = ./colorscheme.json;
         '';
       };
 
@@ -89,8 +87,8 @@ in
           readOnly = true;
           description = ''
             Read-only view of the colorscheme colors in hex format, with
-            normal, withoutHash, withOpacity, opacity, r, g and
-            b attributes on each color.
+            normal, withOpacity, opacity, r, g and b attributes on each
+            color.
           '';
         };
 
@@ -237,26 +235,13 @@ in
 
   config = lib.mkMerge [
     {
+      # Exposed library
       lib.palette = {
-        inherit (color-formats)
-          generateRGB
-          generateHex
-          ;
-        inherit (color-mixing)
-          linearMixRatio
-          evenMix
-          tint
-          shade
-          multiplyMix
-          screenMix
-          dodge
-          burn
-          ;
-        inherit (user-lib)
-          getBase
-          ;
-      };
+        inherit (nixos-lib) getBase;
+      }
+      // common-lib;
     }
+
     (lib.mkIf cfg.enable (
       let
         metaData = palette-lib.buildMeta cfg.colorscheme;

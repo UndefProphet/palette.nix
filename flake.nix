@@ -15,7 +15,9 @@
     in
     {
 
-      nixosModules.default = ./module;
+      lib = import ./module/lib.nix { inherit (nixpkgs) lib; };
+
+      nixosModules.default = ./module/nixos.nix;
       # homeManagerModule.default = { } ;
       # hjemModule = { };
 

@@ -1,5 +1,5 @@
-{ lib, ... }:
-lib.makeExtensible {
+{ ... }:
+{
 
   # Generate an rgb color value: channels are 0-255 integers, a is a
   # 0.0-1.0 float or null.

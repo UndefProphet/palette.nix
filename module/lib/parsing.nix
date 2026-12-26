@@ -1,34 +1,11 @@
-{ lib, pkgs }:
+{ lib }:
 lib.makeExtensible (self: {
 
-  # Converters
-  convertYamlFileToJsonFile =
-    file:
-    (pkgs.runCommandLocal "from-yaml.json"
-      {
-        nativeBuildInputs = [ pkgs.yq-go ];
-        src = file;
-      }
-      ''
-        yq -p yaml -o json "$src" > "$out"
-      ''
-    );
-
   # Parsers
-  fromYaml =
-    path:
-    lib.pipe path [
-      self.convertYamlFileToJsonFile
-      builtins.readFile
-      builtins.fromJSON
-    ];
-
   fromJson = path: builtins.fromJSON (builtins.readFile path);
   fromToml = path: builtins.fromTOML (builtins.readFile path);
 
   fileParsers = {
-    yaml = self.fromYaml;
-    yml = self.fromYaml;
     json = self.fromJson;
     toml = self.fromToml;
   };
