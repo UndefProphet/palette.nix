@@ -28,9 +28,16 @@ steps:
       git clone "$TANGLED_REPO_URL" repo
       cd repo
 
+      # GitHub SHA-1 repo does not accept SHA-256 repository objects, convert to SHA-1 before pushing.
+      if [ "$(git rev-parse --show-object-format)" != sha1 ]; then
+        git init -q -b main --object-format=sha1 ../mirror
+        git fast-export --all | git -C ../mirror fast-import --quiet
+        cd ../mirror
+      fi
+
       #TODO: fix this
       if [ "${TANGLED_REF_TYPE:-}" = branch ]; then
-        git checkout --force "origin/${TANGLED_REF_NAME}"
+        git checkout --force "refs/remotes/origin/${TANGLED_REF_NAME}"
 
         awk '{print}' .tangled/mirror-header.md README.md > README.new
         mv README.new README.md
